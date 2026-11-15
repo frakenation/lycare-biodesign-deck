@@ -815,6 +815,71 @@
     .agenda-item h3 { font-size: 50px !important; }
     .v-cmp { grid-template-columns: 280px 1fr 170px; } .v-cmp b { font-size: 64px; }
 
+    /* ===== round 7 ===== */
+    @keyframes pinIn { from { opacity: 0; transform: translateY(-70px) rotate(calc(var(--tilt) * 3.5)) scale(1.12); } 60% { opacity: 1; } to { opacity: 1; transform: rotate(var(--tilt)); } }
+    @keyframes tapeIn { 0%,55% { opacity: 0; transform: scaleX(.2) rotate(-3deg); } 100% { opacity: 1; transform: scaleX(1) rotate(-3deg); } }
+    .v-figs { gap: 34px; align-items: flex-start; }
+    .v-figs figure.pin { position: relative; margin: 0; width: 450px; background: #fff; padding: 14px 14px 52px; box-shadow: 0 22px 44px rgba(27,37,102,.24); opacity: 0; transform: rotate(var(--tilt)); }
+    .v-figs figure.pin img, .dense .v-figs figure.pin img { width: 100%; height: auto; object-fit: contain; border: 0; display: block; }
+    .v-figs figure.pin figcaption { position: absolute; left: 18px; bottom: 12px; margin: 0; font-size: 26px; }
+    .pin::before, .v-prod::before { content: ''; position: absolute; top: -15px; left: 50%; width: 130px; height: 30px; margin-left: -65px; background: rgba(241,238,46,.82); transform: rotate(-3deg); z-index: 3; opacity: 0; }
+    .v-figs figure.pin.a { --tilt: -2.4deg; } .v-figs figure.pin.b { --tilt: 2.2deg; margin-left: 140px; }
+    .visible .v-figs figure.pin { animation: pinIn 1s calc(.2s + var(--k, 0) * .35s) var(--ease) both; }
+    .v-figs figure.pin.b { --k: 1; }
+    .visible .pin::before, .visible .v-prod::before { animation: tapeIn 1.2s calc(.2s + var(--k, 0) * .35s) var(--ease) both; }
+
+    .v-prod { position: relative; background: #fff; border-top: 0 !important; padding: 20px 20px 20px !important; box-shadow: 0 20px 40px rgba(27,37,102,.2); opacity: 0; transform: rotate(var(--tilt, 0deg)); grid-template-columns: 210px 1fr !important; gap: 22px !important; }
+    .v-prod:nth-child(1) { --tilt: -1.4deg; } .v-prod:nth-child(2) { --tilt: 1deg; } .v-prod:nth-child(3) { --tilt: -.7deg; }
+    .v-prod:nth-child(4) { --tilt: 1.1deg; } .v-prod:nth-child(5) { --tilt: -1deg; } .v-prod:nth-child(6) { --tilt: .8deg; }
+    .visible .v-prod { animation: pinIn .95s calc(.2s + var(--i) * .2s) var(--ease) both; }
+    .v-prod .phw { width: 210px; height: 210px; background: #f3f1ea; display: flex; align-items: center; justify-content: center; }
+    .v-prod .phw img { width: auto !important; height: auto !important; max-width: 100%; max-height: 100%; object-fit: contain; }
+    .v-prod h3 { font-size: 44px !important; } .v-prod p { font-size: 33px !important; }
+    .v-prod:nth-child(n) { --k: 0; }
+
+    .v-funnel { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .v-funnel .fl { padding: 14px 20px; }
+    .v-funnel .fl b { font-size: 36px; margin-bottom: 4px; } .v-funnel .fl span { font-size: 30px; line-height: 1.3; }
+    .v-funnel .fl.l1 { height: 140px; } .v-funnel .fl.l2 { height: 190px; } .v-funnel .fl.l3 { height: 175px; box-shadow: none; }
+    .v-funnel .fl.l3 b { font-weight: 700; }
+
+    .cicon { display: block; height: 84px; width: auto; margin: 6px 0 12px; }
+    .cpulse { transform-box: fill-box; transform-origin: center; }
+    .visible .cpulse { animation: sensePulse 2.6s ease-in-out infinite; }
+    .visible .cdash { animation: dashMove .9s linear infinite; }
+
+    .v7ico { display: block; width: 66px; height: 66px; margin-bottom: 8px; }
+    .v7hand, .v7dash, .v7ring, .v7warn, .v7q { transform-box: fill-box; transform-origin: center; }
+    .v7hand { transform-box: view-box; transform-origin: 30px 30px; }
+    .v7bell { transform-box: view-box; transform-origin: 30px 12px; }
+    .visible .v7hand { animation: spin 5s linear infinite; }
+    .visible .v7bell { animation: bellSwing 2.4s ease-in-out infinite; }
+    .visible .v7ring { animation: dotPing 2.2s ease-out infinite; }
+    .visible .v7dash { animation: spin 16s linear infinite; }
+    .visible .v7q { animation: bagBob 2.2s ease-in-out infinite; }
+    .visible .v7warn { transform-origin: 50% 85%; animation: breathe 1.8s ease-in-out infinite; }
+    @keyframes v7flow { 0%,100% { transform: translateX(-7px); opacity: .45; } 50% { transform: translateX(7px); opacity: 1; } }
+    .visible .v-arrow.flow { animation: v7flow 1.8s ease-in-out infinite; }
+    .v-arrow.flow:nth-of-type(4) { animation-delay: .3s !important; } .v-arrow.flow:nth-of-type(6) { animation-delay: .6s !important; }
+
+    .v-card .big { display: flex; align-items: center; justify-content: space-between; }
+    .i15 { width: 64px; height: 64px; flex: none; }
+    .visible .i15 .tick { stroke-dasharray: 34; animation: tickDraw 3s ease-in-out infinite; }
+    .visible .i15 .drop { animation: v15drop 2s ease-in infinite; }
+    @keyframes v15drop { 0% { transform: translateY(-10px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(16px); opacity: 0; } }
+    .v-ladder i { height: 3px; transform: scaleX(0); transform-origin: left center; }
+    .visible .v-ladder i { animation: lineGrow 1.6s .2s var(--ease) both; }
+
+    .arch-node, .arch .arch-node { border-top: 0 !important; }
+
+    .v-figs figure.pin { top: auto !important; left: auto !important; width: 490px; }
+    .v-figs figure.pin.b { margin-left: 140px; margin-top: -52px; z-index: 2; }
+    .v-figs { gap: 0; }
+    .v7ico { width: 84px; height: 84px; }
+    .i15 { width: 76px; height: 76px; }
+    .v-figs figure.pin.b { margin-top: -14px; margin-left: 150px; }
+    .v-figs figure.pin { width: 466px; } .v-figs figure.pin.b { margin-top: 18px; margin-left: 170px; }
+
 </style>
 </head>
 <body>
@@ -892,11 +957,11 @@
               <div class="v-mini"><div><b>79%</b>时间偏离</div><div><b>45%</b>单次漏服</div></div></div>
             <div class="v-panel"><span class="tag">国内门诊调查</span>
               <div class="num" data-count-to="41.6" data-decimals="1" data-suffix="%">41.6%</div>
-              <p>170 / 409 人经 BAASIS 问卷检出用药不依从</p>
+              <p>170 / 409 人经依从性量表检出不依从</p>
               <div class="v-mini"><div><b>30.6%</b>漏服</div><div><b>23.0%</b>时间偏离</div></div></div>
           </div>
           </div>
-          <div class="source">来源 [7–8] · 两项研究评估安排不同，比例分别按各自口径解读；行为类型可重叠。</div>
+          <div class="source">来源 [7–8] · BAASIS：国内研究所用的巴塞尔免疫抑制药物依从性评估量表。两项研究评估安排不同，比例分别按各自口径解读；行为类型可重叠。</div>
         </div><div class="page-num">05 / 28</div>
       </section>
       <section class="slide" data-notes="维也纳研究中，不依从组 24% 出现经活检证实的排斥，依从组 7%；校正后 HR 2.90。">
@@ -924,21 +989,21 @@
           <div class="title-row reveal"><h2>作息一变，服药计划容易在哪一步断掉</h2></div>
           <div class="v-body">
           <div class="v-chain four reveal">
-            <div class="v-card"><span class="tag">20:00</span><h3>按计划取药</h3><p>在家时通常能进入稳定流程</p></div>
-            <div class="v-arrow">→</div>
-            <div class="v-card"><span class="tag">01</span><h3>临时加班</h3><p>提醒响起，但当下无法处理</p></div>
-            <div class="v-arrow">→</div>
-            <div class="v-card"><span class="tag">02</span><h3>忙完才想起</h3><p>需要先核对：这一剂完成了吗？</p></div>
-            <div class="v-arrow">→</div>
-            <div class="v-card hl"><span class="tag">03</span><h3>发现异常</h3><p>已迟服或漏服，该如何处理？</p></div>
+            <div class="v-card"><svg class="v7ico" viewBox="0 0 60 60"><circle cx="30" cy="30" r="22" fill="none" stroke="#1B2566" stroke-width="3.5"/><g class="v7hand"><path d="M30 30V17" stroke="#1B2566" stroke-width="3.5" stroke-linecap="round"/></g><path d="M30 30l9 5" stroke="#1B2566" stroke-width="3.5" stroke-linecap="round"/><circle cx="30" cy="30" r="3" fill="#F1EE2E" stroke="#1B2566" stroke-width="2"/></svg><span class="tag">20:00</span><h3>按计划取药</h3><p>在家时通常能进入稳定流程</p></div>
+            <div class="v-arrow flow">→</div>
+            <div class="v-card"><svg class="v7ico" viewBox="0 0 60 60"><circle class="v7ring" cx="30" cy="30" r="10" fill="none" stroke="#E26B4A" stroke-width="2.5"/><g class="v7bell"><path d="M16 40c3-3 4-7 4-13a10 10 0 0120 0c0 6 1 10 4 13z" fill="#F1EE2E" stroke="#1B2566" stroke-width="3.5" stroke-linejoin="round"/><path d="M26 46a4 4 0 008 0" fill="none" stroke="#1B2566" stroke-width="3.5" stroke-linecap="round"/></g></svg><span class="tag">01</span><h3>临时加班</h3><p>提醒响起，但当下无法处理</p></div>
+            <div class="v-arrow flow">→</div>
+            <div class="v-card"><svg class="v7ico" viewBox="0 0 60 60"><circle cx="30" cy="30" r="22" fill="none" stroke="#1B2566" stroke-width="3.5" stroke-dasharray="6 5" class="v7dash"/><g class="v7q"><path d="M22 24a8 8 0 1116 0c0 6-8 6-8 12" fill="none" stroke="#1B2566" stroke-width="4" stroke-linecap="round"/><circle cx="30" cy="45" r="2.8" fill="#1B2566"/></g></svg><span class="tag">02</span><h3>忙完才想起</h3><p>需要先核对：这一剂完成了吗？</p></div>
+            <div class="v-arrow flow">→</div>
+            <div class="v-card hl"><svg class="v7ico" viewBox="0 0 60 60"><g class="v7warn"><path d="M30 8L54 50H6z" fill="#F1EE2E" stroke="#1B2566" stroke-width="3.5" stroke-linejoin="round"/><path d="M30 24v13" stroke="#1B2566" stroke-width="4" stroke-linecap="round"/><circle cx="30" cy="43" r="2.8" fill="#1B2566"/></g></svg><span class="tag">03</span><h3>发现异常</h3><p>已迟服或漏服，该如何处理？</p></div>
           </div>
           <div class="v-grid c3 reveal" style="margin-top:34px">
-            <div class="v-stat s"><div class="num">25.2%</div><p>BRIGHT：离家在外是障碍</p></div>
-            <div class="v-stat s"><div class="num">23.6%</div><p>BRIGHT：日常规律被打断</p></div>
+            <div class="v-stat s"><div class="num">25.2%</div><p>心脏移植调查：离家在外是障碍</p></div>
+            <div class="v-stat s"><div class="num">23.6%</div><p>心脏移植调查：日常规律被打断</p></div>
             <div class="v-stat s"><div class="num">60.7%</div><p>埃塞俄比亚调查：将遗忘列为原因</p></div>
           </div>
           </div>
-          <div class="source">来源 [12–14] · 药盒开盖仅说明发生设备操作；实际服药由患者确认，补服或剂量调整遵循移植团队指引。</div>
+          <div class="source">来源 [12–14] · 心脏移植受者调查即 BRIGHT 研究（11 国 1,382 名受者）。药盒开盖仅说明发生设备操作；实际服药由患者确认，补服或剂量调整遵循移植团队指引。</div>
         </div><div class="page-num">07 / 28</div>
       </section>
       <section class="slide divider" data-notes="第二部分：需求调研与筛选。结构为：需求线索收集 → 不同人群比较 → 筛选理由 → 典型使用情境 → 候选方案筛选与 Leading Concept。建议用时约 4 分钟。">
@@ -952,12 +1017,12 @@
           <div class="v-body">
           <div class="v-split reveal">
             <div class="v-figs">
-              <figure><img src="assets/sticky-notes.jpg" alt="课堂头脑风暴便利贴"><figcaption>课堂头脑风暴便利贴</figcaption></figure>
-              <figure><img src="assets/class-canvas.jpg" alt="团队手绘概念画布"><figcaption>团队手绘概念画布</figcaption></figure>
+              <figure class="pin a"><img src="assets/sticky-notes.jpg" alt="课堂头脑风暴便利贴"><figcaption>课堂头脑风暴便利贴</figcaption></figure>
+              <figure class="pin b"><img src="assets/class-canvas.jpg" alt="团队手绘概念画布"><figcaption>团队手绘概念画布</figcaption></figure>
             </div>
             <div class="v-rows">
               <div class="v-rowhead"><span>课堂想法</span><span></span><span>转化为待解决的问题</span></div>
-              <div class="v-row"><span class="dim">药物种类 · 数量 · 服药时间</span><span class="ar">→</span><b>患者能否清楚掌握每天的用药计划？</b></div><div class="v-row"><span class="dim">可拆卸药格 · 外出携带</span><span class="ar">→</span><b>生活节奏改变时，怎样避免遗漏？</b></div><div class="v-row"><span class="dim">提醒 · 显示界面 · 开盒识别</span><span class="ar">→</span><b>提醒之后，如何核对这一剂的状态？</b></div><div class="v-row"><span class="dim">家属查看 · LLM · 视觉识别</span><span class="ar">→</span><b>是否需要家属支持？复杂技术必要吗？</b></div>
+              <div class="v-row"><span class="dim">药物种类 · 数量 · 服药时间</span><span class="ar">→</span><b>患者能否清楚掌握每天的用药计划？</b></div><div class="v-row"><span class="dim">可拆卸药格 · 外出携带</span><span class="ar">→</span><b>生活节奏改变时，怎样避免遗漏？</b></div><div class="v-row"><span class="dim">提醒 · 显示界面 · 开盒识别</span><span class="ar">→</span><b>提醒之后，如何核对这一剂的状态？</b></div><div class="v-row"><span class="dim">家属查看 · 大模型 · 视觉识别</span><span class="ar">→</span><b>是否需要家属支持？复杂技术必要吗？</b></div>
             </div>
           </div>
           </div>
@@ -970,15 +1035,19 @@
           <div class="title-row reveal"><h2>为什么最终选择器官移植术后场景？</h2></div>
           <div class="v-body">
           <div class="v-split2 reveal">
-            <div><div class="v-label">四类候选人群</div>
-              <div class="v-pick">老年多药患者</div><div class="v-pick">普通慢病患者</div><div class="v-pick">短期处方患者</div><div class="v-pick on">✓ 器官移植术后受者<small>以肾移植为研究重点</small></div></div>
+            <div><div class="v-label">从构想到切入场景</div>
+              <div class="v-funnel">
+                <div class="fl l1" style="--i:0"><b>广泛构想</b><span>长期多药服用者</span></div>
+                <div class="fl l2" style="--i:1"><b>需求比较</b><span>老年多药 · 普通慢病</span><span>短期处方 · 器官移植</span></div>
+                <div class="fl l3" style="--i:2"><b>首个应用场景</b><span>器官移植术后受者</span></div>
+              </div></div>
             <div><div class="v-label">六个筛选维度</div>
               <div class="v-grid c2" style="gap:14px 22px">
-              <div class="v-crit"><span>①</span><div><b>临床重要性</b>漏服、迟服可能影响移植器官</div></div><div class="v-crit"><span>②</span><div><b>需求持续性</b>需要长期在家反复执行</div></div><div class="v-crit"><span>③</span><div><b>场景清晰度</b>环节清楚：何时、何药、是否确认</div></div><div class="v-crit"><span>④</span><div><b>可被产品干预</b>提醒、复核、授权照护能起作用</div></div><div class="v-crit"><span>⑤</span><div><b>原型可验证</b>可用模拟用药与状态识别测试</div></div><div class="v-crit"><span>⑥</span><div><b>药物特性（待验证）</b>定时服药，与血药监测挂钩</div></div>
+              <div class="v-crit"><span>①</span><div><b>临床重要性</b>漏服、迟服可能影响移植器官</div></div><div class="v-crit"><span>②</span><div><b>需求持续性</b>需要长期在家反复执行</div></div><div class="v-crit"><span>③</span><div><b>场景清晰度</b>环节清楚：何时、何药、是否确认</div></div><div class="v-crit"><span>④</span><div><b>可被产品干预</b>提醒、复核、授权照护能起作用</div></div><div class="v-crit"><span>⑤</span><div><b>原型可验证</b>可用模拟用药与状态识别测试</div></div><div class="v-crit"><span>⑥</span><div><b>药物特性</b>定时服药，与血药监测挂钩</div></div>
               </div></div>
           </div>
           </div>
-          <div class="source">国内肾移植研究受者平均年龄 39.6 ± 11.1 岁 [8]，目标用户不应简单等同于老年患者；药物特性依据公开资料，具体时间窗与补服规则以处方和移植团队为准。来源 [3][7][8]。</div>
+          <div class="source">国内肾移植研究受者平均年龄 39.6 ± 11.1 岁 [8]，目标用户不应简单等同于老年患者；第⑥项药物特性为待验证判断，依据公开资料，具体时间窗与补服规则以处方和移植团队为准。来源 [3][7][8]。</div>
         </div><div class="page-num">10 / 28</div>
       </section>
       <section class="slide" data-notes="设想一位出院后长期随访的移植患者。医生有时会调整处方，他需要把用药计划同步好；平时可能因为开会或外出错过提醒；忙完后又不确定这一剂到底吃没吃。如果家属每次都被通知，也可能增加不必要的负担。因此我们把需求归纳为计划及时维护、提醒后可复核、持续未确认时适当协助。此外，移植随访有抽血日这一特殊情境：监测血药谷浓度时，患者通常需要带药到院，抽血后再服药，上一剂的实际服药时刻也要能查到，具体以移植团队要求为准。这里讨论的是典型使用情境，不是某位患者的原话。需要特别强调，药盒开盖只代表设备被操作，不能证明药物已经吞服。转场：接下来把这些需求与备选解决方案对应，筛选出我们准备先验证的概念。">
@@ -991,9 +1060,9 @@
           <div class="v-chain four reveal" style="margin-top:30px">
             <div class="v-card"><span class="tag">STEP 01</span><h3>处方与计划</h3><p>复诊调整后，提醒仍沿用旧设置</p></div><div class="v-arrow">→</div><div class="v-card"><span class="tag">STEP 02</span><h3>时间与执行</h3><p>临时开会或外出，无法立即处理提醒</p></div><div class="v-arrow">→</div><div class="v-card"><span class="tag">STEP 03</span><h3>事后核对</h3><p>忙完后记不清是否已经服下</p></div><div class="v-arrow">→</div><div class="v-card"><span class="tag">STEP 04</span><h3>未确认与协助</h3><p>长时间未回复，家属不知是否联系</p></div>
           </div>
-          <div class="v-strip reveal"><b>抽血日</b>先抽血再服药，上一剂的实际服药时刻要可追溯<em>待验证</em></div>
+          <div class="v-strip reveal"><b>抽血日</b>先抽血再服药，上一剂的实际服药时刻要可追溯</div>
           </div>
-          <div class="source">来源 [3] 移植受者药学服务共识，2025；[8] Zou 等，2024；[14] Denhaerynck 等，2024。药盒开盖仅代表设备被操作，不等于已吞服。</div>
+          <div class="source">来源 [3] 移植受者药学服务共识，2025；[8] Zou 等，2024；[14] Denhaerynck 等，2024。抽血日流程为移植用药的特殊情形，仍待与移植团队验证。药盒开盖仅代表设备被操作，不等于已吞服。</div>
         </div><div class="page-num">11 / 28</div>
       </section>
       <section class="slide" data-notes="在确定了患者需求以后，我们没有马上决定一定要做智能药盒，而是比较了三种方案。单纯 App 最容易落地，但用药状态主要靠人工打卡；独立药盒能记录开盒，却不方便维护复杂计划；药盒与手机协同则有机会同时保留设备操作线索和患者主动确认。考虑到本项目希望验证提醒之后发生了什么，我们选第三种作为首轮 Leading Concept。不过它是否真的更方便，还需要原型测试。所以首版先做提醒、状态核对和未响应跟进，并把服药时刻的记录精度和抽血日流程列入优先级，这属于待验证的设计方向，不是已证实的疗效。不把视觉识别或大模型问答放进必要功能。转场：第三部分继续考察现有 App 和智能药盒是否已经覆盖这些能力、还有哪些不足；第四部分再具体说明软硬件实现。">
@@ -1002,12 +1071,12 @@
           <div class="title-row reveal"><h2>方案收敛：选出首轮 Leading Concept</h2></div>
           <div class="v-body">
           <div class="v-grid c3 reveal" style="gap:26px">
-            <div class="v-card"><span class="tag">A · 低成本基线</span><h3>仅使用服药 App</h3><p><b>能解决</b>计划、提醒、患者打卡</p><p><b>不足</b>记录依赖自报，缺设备线索</p></div>
-            <div class="v-card"><span class="tag">B · 保留硬件价值</span><h3>独立智能药盒</h3><p><b>能解决</b>声光提醒，记录开盒事件</p><p><b>不足</b>处方维护与照护协同受限</p></div>
-            <div class="v-card hl sel"><span class="tag">C · 选为 Leading Concept ✓</span><h3>智能药盒 + 手机端</h3><p><b>能解决</b>开盒记录、计划维护、患者确认、授权通知</p><p><b>待验证</b>软硬件协同与长期使用负担</p></div>
+            <div class="v-card"><span class="tag">A · 低成本基线</span><svg class="cicon" viewBox="0 0 90 120"><rect x="22" y="6" width="46" height="108" rx="9" fill="none" stroke="#1B2566" stroke-width="3.5"/><circle class="cpulse" cx="45" cy="44" r="11" fill="#F1EE2E" stroke="#1B2566" stroke-width="3"/><path d="M33 80h24M33 92h16" stroke="#1B2566" stroke-width="3.5" stroke-linecap="round"/></svg><h3>仅使用服药 App</h3><p><b>能解决</b>计划、提醒、患者打卡</p><p><b>不足</b>记录依赖自报，缺设备线索</p></div>
+            <div class="v-card"><span class="tag">B · 保留硬件价值</span><svg class="cicon" viewBox="0 0 150 120"><rect x="8" y="36" width="134" height="64" rx="10" fill="none" stroke="#1B2566" stroke-width="3.5"/><path d="M42 36v64M75 36v64M108 36v64" stroke="#1B2566" stroke-width="3.5"/><circle class="cpulse" cx="75" cy="20" r="8" fill="#F1EE2E" stroke="#1B2566" stroke-width="3"/></svg><h3>独立智能药盒</h3><p><b>能解决</b>声光提醒，记录开盒事件</p><p><b>不足</b>处方维护与照护协同受限</p></div>
+            <div class="v-card hl sel"><span class="tag">C · 选为 Leading Concept ✓</span><svg class="cicon" viewBox="0 0 260 120"><rect x="6" y="40" width="138" height="62" rx="10" fill="none" stroke="#1B2566" stroke-width="3.5"/><path d="M40 40v62M75 40v62M110 40v62" stroke="#1B2566" stroke-width="3.5"/><circle class="cpulse" cx="75" cy="24" r="8" fill="#F1EE2E" stroke="#1B2566" stroke-width="3"/><path class="cdash" d="M150 72h38" stroke="#E26B4A" stroke-width="4" stroke-dasharray="6 6" fill="none"/><rect x="196" y="8" width="46" height="104" rx="9" fill="none" stroke="#1B2566" stroke-width="3.5"/><circle class="cpulse" cx="219" cy="42" r="10" fill="#F1EE2E" stroke="#1B2566" stroke-width="3"/><path d="M207 78h24M207 90h16" stroke="#1B2566" stroke-width="3.5" stroke-linecap="round"/></svg><h3>智能药盒 + 手机端</h3><p><b>能解决</b>开盒记录、计划维护、患者确认、授权通知</p><p><b>待验证</b>软硬件协同与长期使用负担</p></div>
           </div>
           </div>
-          <div class="source">来源：课堂概念画布；[3][7][8][14] 移植受者用药研究与共识；第三部分竞品分析。方案比较为本组首轮原型选择，易用性仍需验证。</div>
+          <div class="source">来源：课堂概念画布；[3][7][8][14] 移植受者用药研究与共识；第三部分竞品分析。Leading Concept：首轮选定、优先验证的主方案；方案比较为本组原型选择，易用性仍需验证。</div>
         </div><div class="page-num">12 / 28</div>
       </section>
       <section class="slide dense" data-notes="在确定了患者需求以后，我们没有马上决定一定要做智能药盒，而是比较了三种方案。单纯 App 最容易落地，但用药状态主要靠人工打卡；独立药盒能记录开盒，却不方便维护复杂计划；药盒与手机协同则有机会同时保留设备操作线索和患者主动确认。考虑到本项目希望验证提醒之后发生了什么，我们选第三种作为首轮 Leading Concept。不过它是否真的更方便，还需要原型测试。所以首版先做提醒、状态核对和未响应跟进，并把服药时刻的记录精度和抽血日流程列入优先级，这属于待验证的设计方向，不是已证实的疗效。不把视觉识别或大模型问答放进必要功能。转场：第三部分继续考察现有 App 和智能药盒是否已经覆盖这些能力、还有哪些不足；第四部分再具体说明软硬件实现。">
@@ -1018,7 +1087,7 @@
           <div class="v-rows tight reveal">
             <div class="v-prio"><b class="p">P0</b><span class="lv">必须优先</span><span>提醒 · 状态区分 · 未响应复核 · 精确服药时刻</span></div>
             <div class="v-prio"><b class="p">P1</b><span class="lv">下一步</span><span>处方更新 · 外出便携 · 授权照护通知</span></div>
-            <div class="v-prio dim"><b class="p">P2</b><span class="lv">暂缓</span><span>视觉识别 · LLM 问答 · 自动推断吞服</span></div>
+            <div class="v-prio dim"><b class="p">P2</b><span class="lv">暂缓</span><span>视觉识别 · 大模型问答 · 自动推断吞服</span></div>
           </div>
           <div class="v-note reveal"><span class="lab">最终需求陈述</span>对于出院后需要长期按医嘱服药的器官移植受者，我们希望在<b>工作、外出等日常节奏变化</b>时降低漏服和时间偏离风险，使患者以较少操作核对每次用药状态，并在必要时获得<b>授权照护支持</b>。</div>
           </div>
@@ -1036,10 +1105,10 @@
           <div class="v-body">
           <div class="v-ladder reveal"><span>低门槛 · 低成本</span><i></i><span>能力与复杂度逐级增加 →</span><i></i><span>高自动化 · 高负担</span></div>
           <div class="v-grid c4 reveal" style="gap:24px">
-            <div class="v-card"><div class="big">提醒</div><h3>传统工具</h3><p class="ex">手机闹钟、普通药盒</p><p>缺少连续状态记录</p></div>
-            <div class="v-card hl"><div class="big">记录</div><h3>服药管理 App</h3><p class="ex">Medisafe、MyTherapy</p><p>依赖用户自己录入</p></div>
-            <div class="v-card"><div class="big">监测</div><h3>智能药盒 / 药瓶</h3><p class="ex">MedMinder、Aidia</p><p>记录取杯、开瓶事件</p></div>
-            <div class="v-card"><div class="big">分药</div><h3>自动分药设备</h3><p class="ex">Hero</p><p>体积、费用与维护更高</p></div>
+            <div class="v-card"><div class="big">提醒<svg class="i15" viewBox="0 0 60 60"><g class="v7bell"><path d="M14 42c4-3 5-8 5-15a11 11 0 0122 0c0 7 1 12 5 15z" fill="none" stroke="#1B2566" stroke-width="3.5" stroke-linejoin="round"/><path d="M25 48a5 5 0 0010 0" fill="none" stroke="#1B2566" stroke-width="3.5"/></g></svg></div><h3>传统工具</h3><p class="ex">手机闹钟、普通药盒</p><p>缺少连续状态记录</p></div>
+            <div class="v-card hl"><div class="big">记录<svg class="i15" viewBox="0 0 60 60"><rect x="14" y="6" width="32" height="48" rx="7" fill="none" stroke="#1B2566" stroke-width="3.5"/><path class="tick" d="M21 28l6 6 12-13" fill="none" stroke="#1B2566" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 44h16" stroke="#1B2566" stroke-width="3.5" stroke-linecap="round"/></svg></div><h3>服药管理 App</h3><p class="ex">Medisafe、MyTherapy</p><p>依赖用户自己录入</p></div>
+            <div class="v-card"><div class="big">监测<svg class="i15" viewBox="0 0 60 60"><rect x="6" y="20" width="48" height="30" rx="6" fill="none" stroke="#1B2566" stroke-width="3.5"/><path d="M22 20v30M38 20v30" stroke="#1B2566" stroke-width="3.5"/><circle class="cpulse" cx="30" cy="11" r="5" fill="#F1EE2E" stroke="#1B2566" stroke-width="3"/></svg></div><h3>智能药盒 / 药瓶</h3><p class="ex">MedMinder、Aidia</p><p>记录取杯、开瓶事件</p></div>
+            <div class="v-card"><div class="big">分药<svg class="i15" viewBox="0 0 60 60"><rect x="12" y="6" width="36" height="34" rx="6" fill="none" stroke="#1B2566" stroke-width="3.5"/><path d="M20 48h20" stroke="#1B2566" stroke-width="3.5" stroke-linecap="round"/><circle class="drop" cx="30" cy="22" r="4.5" fill="#F1EE2E" stroke="#1B2566" stroke-width="2.5"/></svg></div><h3>自动分药设备</h3><p class="ex">Hero</p><p>体积、费用与维护更高</p></div>
           </div>
           </div>
           <div class="source">来源 [C1] 智能服药产品综述；[C3] 肾移植管理 App 评估。</div>
@@ -1051,7 +1120,7 @@
           <div class="title-row reveal"><h2>代表产品：App 管计划，硬件补行为证据</h2></div>
           <div class="v-body">
           <div class="v-grid c3 reveal" style="gap:22px 26px">
-            <div class="v-prod"><img src="assets/medisafe.jpeg" alt="Medisafe"><div><span class="tag">App</span><h3>Medisafe</h3><p>提醒、打卡，Medfriend 家属通知</p></div></div><div class="v-prod"><img src="assets/mytherapy.jpeg" alt="MyTherapy"><div><span class="tag">App</span><h3>MyTherapy</h3><p>用药计划、健康指标、症状日记</p></div></div><div class="v-prod"><img src="assets/allocare.jpeg" alt="AlloCare"><div><span class="tag">App · 移植</span><h3>AlloCare</h3><p>移植患者用药与随访信息</p></div></div><div class="v-prod"><img src="assets/medminder.jpeg" alt="MedMinder"><div><span class="tag">智能药盒</span><h3>MedMinder</h3><p>28 格药盒，记录药杯取出</p></div></div><div class="v-prod"><img src="assets/aidia.jpeg" alt="Aidia"><div><span class="tag">智能药瓶</span><h3>Aidia</h3><p>记录容器使用，依赖特定服务</p></div></div><div class="v-prod"><img src="assets/hero.jpeg" alt="Hero"><div><span class="tag">自动分药</span><h3>Hero</h3><p>存药与自动分药，费用更高</p></div></div>
+            <div class="v-prod" style="--i:0"><div class="phw"><img src="assets/medisafe.jpeg" alt="Medisafe"></div><div><span class="tag">App</span><h3>Medisafe</h3><p>提醒、打卡、家属通知</p></div></div><div class="v-prod" style="--i:1"><div class="phw"><img src="assets/mytherapy.jpeg" alt="MyTherapy"></div><div><span class="tag">App</span><h3>MyTherapy</h3><p>用药计划、健康指标、症状日记</p></div></div><div class="v-prod" style="--i:2"><div class="phw"><img src="assets/allocare.jpeg" alt="AlloCare"></div><div><span class="tag">App · 移植</span><h3>AlloCare</h3><p>移植患者用药与随访信息</p></div></div><div class="v-prod" style="--i:3"><div class="phw"><img src="assets/medminder.jpeg" alt="MedMinder"></div><div><span class="tag">智能药盒</span><h3>MedMinder</h3><p>28 格药盒，记录药杯取出</p></div></div><div class="v-prod" style="--i:4"><div class="phw"><img src="assets/aidia.jpeg" alt="Aidia"></div><div><span class="tag">智能药瓶</span><h3>Aidia</h3><p>记录容器使用，依赖特定服务</p></div></div><div class="v-prod" style="--i:5"><div class="phw"><img src="assets/hero.jpeg" alt="Hero"></div><div><span class="tag">自动分药</span><h3>Hero</h3><p>存药与自动分药，费用更高</p></div></div>
           </div>
           </div>
           <div class="source">Medisafe · MyTherapy · AlloCare · MedMinder · Aidia · Hero 产品界面与公开功能资料；设备事件不能直接证明实际吞服。</div>
@@ -1099,11 +1168,11 @@
               <div class="strand"><div class="n">盒</div><div><h3>智能药盒</h3><p>分格存药、声光提醒、带时间戳的开盒记录</p></div></div>
               <div class="strand"><div class="n">端</div><div><h3>手机 App / 小程序</h3><p>用药计划、一步确认、状态追踪</p></div></div>
               <div class="strand"><div class="n">人</div><div><h3>照护协同</h3><p>患者授权后，对持续未确认按阈值通知</p></div></div>
-              <div class="strand"><div class="n tm">团</div><div><h3>移植团队视图<span class="tagv">待验证</span></h3><p>汇总服药时刻与规律性，不替医生调整剂量</p></div></div>
+              <div class="strand"><div class="n tm">团</div><div><h3>移植团队视图</h3><p>汇总服药时刻与规律性，不替医生调整剂量</p></div></div>
             </div>
           </div>
           </div>
-          <div class="source">概念展示用于说明智能药盒的形态方向，最终结构以原型验证结果为准。</div>
+          <div class="source">概念展示用于说明智能药盒的形态方向，移植团队视图为待验证方向；最终结构以原型验证结果为准。</div>
         </div><div class="page-num">20 / 28</div>
       </section>
       <section class="slide" data-notes="硬件端处理存放、提醒和行为感知；软件端处理计划、确认、状态逻辑与照护协同。">
@@ -1154,7 +1223,7 @@
             <div class="arch-node"><svg class="arch-art" viewBox="0 0 240 150" aria-hidden="true"><path class="y" d="M72 58a19 19 0 0 1 3-37 26 26 0 0 1 50-4 21 21 0 0 1 5 41z" style="transform:translateX(18px)"/><path class="dash" d="M120 62v22"/><ellipse cx="120" cy="96" rx="36" ry="10"/><path d="M84 96v34a36 10 0 0 0 72 0V96M84 113a36 10 0 0 0 72 0"/><path d="M190 70l22 8v18c0 14-10 22-22 27-12-5-22-13-22-27V78z" transform="translate(6 0)"/><path d="M185 98l6 6 11-12" transform="translate(6 0)"/></svg><h3>后台数据管理</h3><ul><li>计划与事件记录</li><li>授权与通知权限</li><li>异常记录与统计</li></ul></div>
           </div>
           </div>
-          <div class="source">通信路径：蓝牙 BLE / Wi-Fi → 网络数据同步 → 消息推送与授权通知。重点不是复杂硬件，而是验证状态识别与干预逻辑。</div>
+          <div class="source">通信路径：蓝牙 BLE / Wi-Fi → 网络数据同步 → 消息推送与授权通知。ESP32：集成蓝牙与 Wi-Fi 的低成本微控制器；磁簧 / 霍尔：感应盖子开合的传感器。重点不是复杂硬件，而是验证状态识别与干预逻辑。</div>
         </div><div class="page-num">23 / 28</div>
       </section>
       <section class="slide" data-notes="各核心模块都有成熟技术基础，但产品价值必须通过准确性、有效性和易用性验证。">
