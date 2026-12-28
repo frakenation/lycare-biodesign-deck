@@ -1319,18 +1319,6 @@
         </div><div class="page-num">06 / 31</div>
       </section>
 
-      <section class="slide " data-notes="综合两轮筛选，最终需求是：帮助居家服用他克莫司的成年肾移植受者，在谷浓度随访时，准确提供采样前后的服药时间和采样时间，减少因为时间信息缺失或采样时点不符而需要再次核实的情况。我们为它设了五条标准，四条必须、一条期望，每条都能在原型里测。表里是原型的测试目标，目前没有实测结果。下一部分我们先说明，为什么这个需求落在肾移植后的他克莫司监测上。">
-        <div class="inner">
-          <div class="eyebrow reveal">01 · 需求收集与筛选</div>
-          <div class="title-row reveal"><h2>最终需求陈述与需求标准</h2></div>
-          <div class="v-body">
-          <div class="v-note reveal" style="margin:0 0 14px;padding:18px 34px;font-size:33px"><span class="lab">最终需求陈述</span>帮助居家服用他克莫司的成年肾移植受者，在谷浓度随访时<b>准确提供采样前后的服药时间和采样时间</b>，减少因时间信息缺失或采样时点不符而需要再次核实的情况。</div>
-          <table class="v-table tx reveal"><thead><tr><th>需求标准</th><th>验证方式</th><th>首轮设计目标</th></tr></thead><tbody><tr><td><span class="tg ">必须</span> <b>记录完整</b></td><td>20 个模拟随访任务</td><td>≥ 18 个完整，未知项单列</td></tr><tr><td><span class="tg ">必须</span> <b>识别时序异常</b></td><td>10 个异常案例 + 10 个正常对照</td><td>异常漏标 0，正常误标 ≤ 1</td></tr><tr><td><span class="tg ">必须</span> <b>保障用药安全</b></td><td>模拟未出报告、无效结果、断网</td><td>不阻断原服药计划，不自动调剂量</td></tr><tr><td><span class="tg ">必须</span> <b>尊重授权</b></td><td>未授权访问与撤回后访问</td><td>越权读取 0 次</td></tr><tr><td><span class="tg o">期望</span> <b>便于使用</b></td><td>5 名同学 × 4 个模拟任务</td><td>≥ 16 次独立完成，中位 ≤ 2 分钟</td></tr></tbody></table>
-          </div>
-          <div class="source">临床指标：每 100 次监测中需补问用药或采样时间的次数。表中为拟议测试目标，尚无实测结果。</div>
-        </div><div class="page-num">07 / 31</div>
-      </section>
-
       <section class="slide " data-notes="先看疾病背景。肾移植后，受者免疫系统会把移植肾当异物，可能发生排斥，包括 T 细胞介导和抗体介导；病理上按 Banff 标准分型分级。诊疗上要长期免疫抑制，他克莫司是常用基础药。它的特点是治疗窗窄：浓度偏低排斥风险增加，偏高可能出现肾毒性；同样的剂量，不同患者的暴露水平也不同，所以要靠下一剂前的谷浓度监测来调整。目标范围由移植团队个体化设定，我们的系统不替医生调整剂量。">
         <div class="inner">
           <div class="eyebrow reveal">02 · 项目背景与机会分析</div>
@@ -1344,7 +1332,7 @@
           </div>
           </div>
           <div class="source">来源 [2–4]。示意图，非具体数值；概述性内容，目标范围与方案以移植团队为准。</div>
-        </div><div class="page-num">08 / 31</div>
+        </div><div class="page-num">07 / 31</div>
       </section>
 
       <section class="slide " data-notes="我们的目标人群是居家服用他克莫司、由移植中心安排谷浓度监测的成年肾移植受者。肾移植随访常用下一剂给药前的全血谷浓度监测，所以采样时间和上一剂服药时间必须对得上。看这个模拟案例：同样是早上七点五十五分采血，上面这位在本次服药前，可以结合上一剂时间和医嘱核对谷浓度；下面这位已经服过药，就应该标记为服药后采样，交由医生复核，不能直接按谷浓度解释。">
@@ -1361,7 +1349,7 @@
           </div>
           </div>
           <div class="source">来源 [2–3]。模拟时间，仅示意先后。</div>
-        </div><div class="page-num">09 / 31</div>
+        </div><div class="page-num">08 / 31</div>
       </section>
 
       <section class="slide " data-notes="现有方案可以放进一张二维图里看。横轴是有没有浓度结果，纵轴是有没有服药记录。医院静脉采血、居家干血斑和 TAC-D4 便携检测在右下，能出浓度结果，但服药信息靠患者回忆或另行记录；Medisafe、Hero 这类用药工具在左上，有提醒、通知和记录，但不涉及浓度。右上角是空白：同时有浓度结果和服药记录，并且能把一次检测对应到具体哪一次服药。这是我们的位置。位置为定性示意，不是定量测评。干血斑研究里医院只收到预期样本的 55.9%，TAC-D4 的患者样本只有 8 份，家庭自测尚未验证。">
@@ -1383,7 +1371,7 @@
 </svg>
           </div>
           <div class="source">来源 [4–7]。定性示意图，位置非定量；以官方公开说明为准。</div>
-        </div><div class="page-num">10 / 31</div>
+        </div><div class="page-num">09 / 31</div>
       </section>
 
       <section class="slide " data-notes="市场上，2025 年我国完成 16,013 例肾脏移植，约占全部器官移植手术的 62.1%，近三年持续增加，这是新增随访需求的来源，存量和付费意愿还要另外调查。右边是相关方的圈层图，患者和授权家属在中心，是日常使用者；医生、药师和护士是临床使用和解读结果的人；检验科、医院和自费家庭在外圈，决定是否接入和付费。我们计划先从一家移植中心做访谈，确定优先服务对象和付费方。圈层是定性示意。">
@@ -1402,6 +1390,18 @@
 <text x="500" y="38" text-anchor="middle" class="cn2">外圈 · 决策与支付</text></svg></div></div>
           </div>
           <div class="source">来源 [8] 中国器官捐献和移植发展报告（2025）。圈层为定性示意；访谈为计划内容，尚无结果。</div>
+        </div><div class="page-num">10 / 31</div>
+      </section>
+
+      <section class="slide " data-notes="综合两轮筛选，最终需求是：帮助居家服用他克莫司的成年肾移植受者，在谷浓度随访时，准确提供采样前后的服药时间和采样时间，减少因为时间信息缺失或采样时点不符而需要再次核实的情况。我们为它设了五条标准，四条必须、一条期望，每条都能在原型里测。表里是原型的测试目标，目前没有实测结果。下一部分我们先说明，为什么这个需求落在肾移植后的他克莫司监测上。">
+        <div class="inner">
+          <div class="eyebrow reveal">02 · 项目背景与机会分析</div>
+          <div class="title-row reveal"><h2>最终需求陈述与需求标准</h2></div>
+          <div class="v-body">
+          <div class="v-note reveal" style="margin:0 0 14px;padding:18px 34px;font-size:33px"><span class="lab">最终需求陈述</span>帮助居家服用他克莫司的成年肾移植受者，在谷浓度随访时<b>准确提供采样前后的服药时间和采样时间</b>，减少因时间信息缺失或采样时点不符而需要再次核实的情况。</div>
+          <table class="v-table tx reveal"><thead><tr><th>需求标准</th><th>验证方式</th><th>首轮设计目标</th></tr></thead><tbody><tr><td><span class="tg ">必须</span> <b>记录完整</b></td><td>20 个模拟随访任务</td><td>≥ 18 个完整，未知项单列</td></tr><tr><td><span class="tg ">必须</span> <b>识别时序异常</b></td><td>10 个异常案例 + 10 个正常对照</td><td>异常漏标 0，正常误标 ≤ 1</td></tr><tr><td><span class="tg ">必须</span> <b>保障用药安全</b></td><td>模拟未出报告、无效结果、断网</td><td>不阻断原服药计划，不自动调剂量</td></tr><tr><td><span class="tg ">必须</span> <b>尊重授权</b></td><td>未授权访问与撤回后访问</td><td>越权读取 0 次</td></tr><tr><td><span class="tg o">期望</span> <b>便于使用</b></td><td>5 名同学 × 4 个模拟任务</td><td>≥ 16 次独立完成，中位 ≤ 2 分钟</td></tr></tbody></table>
+          </div>
+          <div class="source">临床指标：每 100 次监测中需补问用药或采样时间的次数。表中为拟议测试目标，尚无实测结果。</div>
         </div><div class="page-num">11 / 31</div>
       </section>
 
