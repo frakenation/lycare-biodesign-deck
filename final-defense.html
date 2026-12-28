@@ -1393,18 +1393,6 @@
         </div><div class="page-num">10 / 31</div>
       </section>
 
-      <section class="slide " data-notes="综合两轮筛选，最终需求是：帮助居家服用他克莫司的成年肾移植受者，在谷浓度随访时，准确提供采样前后的服药时间和采样时间，减少因为时间信息缺失或采样时点不符而需要再次核实的情况。我们为它设了五条标准，四条必须、一条期望，每条都能在原型里测。表里是原型的测试目标，目前没有实测结果。下一部分我们先说明，为什么这个需求落在肾移植后的他克莫司监测上。">
-        <div class="inner">
-          <div class="eyebrow reveal">02 · 项目背景与机会分析</div>
-          <div class="title-row reveal"><h2>最终需求陈述与需求标准</h2></div>
-          <div class="v-body">
-          <div class="v-note reveal" style="margin:0 0 14px;padding:18px 34px;font-size:33px"><span class="lab">最终需求陈述</span>帮助居家服用他克莫司的成年肾移植受者，在谷浓度随访时<b>准确提供采样前后的服药时间和采样时间</b>，减少因时间信息缺失或采样时点不符而需要再次核实的情况。</div>
-          <table class="v-table tx reveal"><thead><tr><th>需求标准</th><th>验证方式</th><th>首轮设计目标</th></tr></thead><tbody><tr><td><span class="tg ">必须</span> <b>记录完整</b></td><td>20 个模拟随访任务</td><td>≥ 18 个完整，未知项单列</td></tr><tr><td><span class="tg ">必须</span> <b>识别时序异常</b></td><td>10 个异常案例 + 10 个正常对照</td><td>异常漏标 0，正常误标 ≤ 1</td></tr><tr><td><span class="tg ">必须</span> <b>保障用药安全</b></td><td>模拟未出报告、无效结果、断网</td><td>不阻断原服药计划，不自动调剂量</td></tr><tr><td><span class="tg ">必须</span> <b>尊重授权</b></td><td>未授权访问与撤回后访问</td><td>越权读取 0 次</td></tr><tr><td><span class="tg o">期望</span> <b>便于使用</b></td><td>5 名同学 × 4 个模拟任务</td><td>≥ 16 次独立完成，中位 ≤ 2 分钟</td></tr></tbody></table>
-          </div>
-          <div class="source">临床指标：每 100 次监测中需补问用药或采样时间的次数。表中为拟议测试目标，尚无实测结果。</div>
-        </div><div class="page-num">11 / 31</div>
-      </section>
-
       <section class="slide " data-notes="综合起来，机会在于三件事现在是分开的：服药行为由药盒和 App 记录，采样时点靠患者回忆或人工核对，浓度结果在医院系统或检测设备里。三者没有对应到同一份记录。我们的机会就是三个圆的交集：用药盒的开盒记录加患者确认，还原上一剂的实际服药时刻，用它校验采样时点，并把长期服药记录和浓度变化关联起来。需要强调，创新主要是数据、时点与工作流的整合，我们不宣称首创竞争性免疫检测，也不宣称能直接诊断排斥反应。">
         <div class="inner">
           <div class="eyebrow reveal">02 · 项目背景与机会分析</div>
@@ -1422,6 +1410,18 @@
 </svg>
           </div>
           <div class="source">创新在于数据、时点与流程整合；不宣称首创免疫检测，不诊断排斥反应。</div>
+        </div><div class="page-num">11 / 31</div>
+      </section>
+
+      <section class="slide " data-notes="综合两轮筛选，最终需求是：帮助居家服用他克莫司的成年肾移植受者，在谷浓度随访时，准确提供采样前后的服药时间和采样时间，减少因为时间信息缺失或采样时点不符而需要再次核实的情况。我们为它设了五条标准，四条必须、一条期望，每条都能在原型里测。表里是原型的测试目标，目前没有实测结果。下一部分我们先说明，为什么这个需求落在肾移植后的他克莫司监测上。">
+        <div class="inner">
+          <div class="eyebrow reveal">02 · 项目背景与机会分析</div>
+          <div class="title-row reveal"><h2>最终需求陈述与需求标准</h2></div>
+          <div class="v-body">
+          <div class="v-note reveal" style="margin:0 0 14px;padding:18px 34px;font-size:33px"><span class="lab">最终需求陈述</span>帮助居家服用他克莫司的成年肾移植受者，在谷浓度随访时<b>准确提供采样前后的服药时间和采样时间</b>，减少因时间信息缺失或采样时点不符而需要再次核实的情况。</div>
+          <table class="v-table tx reveal"><thead><tr><th>需求标准</th><th>验证方式</th><th>首轮设计目标</th></tr></thead><tbody><tr><td><span class="tg ">必须</span> <b>记录完整</b></td><td>20 个模拟随访任务</td><td>≥ 18 个完整，未知项单列</td></tr><tr><td><span class="tg ">必须</span> <b>识别时序异常</b></td><td>10 个异常案例 + 10 个正常对照</td><td>异常漏标 0，正常误标 ≤ 1</td></tr><tr><td><span class="tg ">必须</span> <b>保障用药安全</b></td><td>模拟未出报告、无效结果、断网</td><td>不阻断原服药计划，不自动调剂量</td></tr><tr><td><span class="tg ">必须</span> <b>尊重授权</b></td><td>未授权访问与撤回后访问</td><td>越权读取 0 次</td></tr><tr><td><span class="tg o">期望</span> <b>便于使用</b></td><td>5 名同学 × 4 个模拟任务</td><td>≥ 16 次独立完成，中位 ≤ 2 分钟</td></tr></tbody></table>
+          </div>
+          <div class="source">临床指标：每 100 次监测中需补问用药或采样时间的次数。表中为拟议测试目标，尚无实测结果。</div>
         </div><div class="page-num">12 / 31</div>
       </section>
 
